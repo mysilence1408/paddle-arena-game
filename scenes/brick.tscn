@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dhkbwtodhuiab"]
+
+[ext_resource type="Script" uid="uid://cmaxy73vlatx6" path="res://scripts/brick.gd" id="1_0w5h4"]
+[ext_resource type="Texture2D" uid="uid://bsre1annn407u" path="res://assets/brick.png" id="1_5l4w1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0w5h4"]
+size = Vector2(32, 32)
+
+[sub_resource type="Gradient" id="Gradient_0w5h4"]
+colors = PackedColorArray(0.6836551, 0.284592, 1, 1, 1, 1, 1, 1)
+
+[node name="Brick" type="RigidBody2D" unique_id=1648009140 groups=["Brick"]]
+gravity_scale = 0.0
+script = ExtResource("1_0w5h4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=241513925]
+position = Vector2(-5.9604645e-08, 1)
+scale = Vector2(0.048177082, 0.05371093)
+texture = ExtResource("1_5l4w1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2014406344]
+shape = SubResource("RectangleShape2D_0w5h4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=685857616]
+emitting = false
+amount = 50
+lifetime = 0.5
+one_shot = true
+preprocess = 0.5
+randomness = 1.0
+draw_order = 1
+emission_shape = 1
+emission_sphere_radius = 24.0
+gravity = Vector2(0, -500)
+linear_accel_min = 0.1
+linear_accel_max = 0.1
+scale_amount_min = 0.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_0w5h4")

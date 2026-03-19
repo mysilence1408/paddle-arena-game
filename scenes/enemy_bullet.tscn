@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://blwel658ns6nm"]
+
+[ext_resource type="Script" uid="uid://bhf1gxy5uid85" path="res://scripts/enemy_bullet.gd" id="1_d2qol"]
+[ext_resource type="Texture2D" uid="uid://p2f0odjtop5s" path="res://assets/bullet.png" id="2_qx7rs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_38r62"]
+
+[node name="EnemyBullet" type="Area2D" unique_id=2110948022]
+script = ExtResource("1_d2qol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1017240637]
+position = Vector2(25, 17)
+shape = SubResource("CapsuleShape2D_38r62")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=762776222]
+position = Vector2(26, 10.500001)
+scale = Vector2(0.0625, 0.038411457)
+texture = ExtResource("2_qx7rs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

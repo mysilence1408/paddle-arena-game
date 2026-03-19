@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dexr5lb3owm2q"]
+
+[ext_resource type="Script" uid="uid://blylas17dhgv0" path="res://scripts/ball.gd" id="1_cxlvu"]
+[ext_resource type="Texture2D" uid="uid://t0dbyt5tcnmt" path="res://assets/ball.png" id="2_f7cbr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+radius = 13.0
+
+[sub_resource type="Curve" id="Curve_cxlvu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7627119, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_f7cbr"]
+offsets = PackedFloat32Array(0, 0.65763545)
+colors = PackedColorArray(0.90872496, 0.00014766514, 0.7565247, 1, 1, 1, 1, 1)
+
+[node name="Ball" type="CharacterBody2D" unique_id=1768576778]
+script = ExtResource("1_cxlvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=475776077]
+z_index = 1
+position = Vector2(5.684342e-14, -1)
+scale = Vector2(0.046875004, 0.046875)
+texture = ExtResource("2_f7cbr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413641015]
+shape = SubResource("CircleShape2D_cxlvu")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=478117230]
+modulate = Color(1, 1, 1, 0.56078434)
+amount = 1000
+texture = ExtResource("2_f7cbr")
+lifetime = 0.4
+emission_shape = 1
+emission_sphere_radius = 10.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.02
+scale_amount_max = 0.02
+scale_amount_curve = SubResource("Curve_cxlvu")
+color_ramp = SubResource("Gradient_f7cbr")

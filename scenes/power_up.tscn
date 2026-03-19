@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0cjn5edunlfg"]
+
+[ext_resource type="Script" uid="uid://d13jrkte4vhvw" path="res://scripts/power_up.gd" id="1_j7my0"]
+[ext_resource type="Texture2D" uid="uid://8fc62apail6l" path="res://assets/powerup.png" id="2_ig136"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig136"]
+size = Vector2(65, 55)
+
+[node name="PowerUp" type="Area2D" unique_id=693646711 groups=["Paddle"]]
+script = ExtResource("1_j7my0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1491585016]
+position = Vector2(21.75, -34.75)
+scale = Vector2(0.06298828, 0.053222656)
+texture = ExtResource("2_ig136")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157297431]
+position = Vector2(21.5, -34.5)
+shape = SubResource("RectangleShape2D_ig136")

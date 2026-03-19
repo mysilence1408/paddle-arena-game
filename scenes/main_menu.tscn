@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bnruxi4bt0avp"]
+
+[ext_resource type="Script" uid="uid://7k1ff58qjv7k" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://dj68jfopk468g" path="res://assets/mainmenu.png" id="2_ekxnf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.8156863, 0.03137255, 0.2901961, 0.6901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.03137255, 0.47843137, 0.92156863, 0.59607846)
+
+[node name="MainMenu" type="Control" unique_id=1859023489]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="TextureRect" parent="." unique_id=527315077]
+layout_mode = 1
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 1152.0
+offset_bottom = 646.0
+texture = ExtResource("2_ekxnf")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartButton" type="Button" parent="." unique_id=1853871936]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 245.0
+offset_right = 720.0
+offset_bottom = 325.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Start Game"
+
+[node name="QuitButton" type="Button" parent="." unique_id=636571047]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 403.0
+offset_right = 665.0
+offset_bottom = 458.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+text = "Quit"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

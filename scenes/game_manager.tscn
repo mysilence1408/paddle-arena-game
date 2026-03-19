@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cay5vigpn8otk"]
+
+[ext_resource type="Script" uid="uid://be14el5riua83" path="res://scripts/game_manager.gd" id="1_hwd4i"]
+[ext_resource type="AudioStream" uid="uid://pqyt8ulrcbl2" path="res://assets/music.ogg" id="2_eaq8r"]
+[ext_resource type="AudioStream" uid="uid://dj5ylu53buc52" path="res://assets/brick.wav" id="3_eaq8r"]
+[ext_resource type="AudioStream" uid="uid://bnartmhj3cffp" path="res://assets/PowerUp.wav" id="4_eaq8r"]
+[ext_resource type="AudioStream" uid="uid://xwr2b1jfwc2p" path="res://assets/bullet.wav" id="5_eaq8r"]
+
+[node name="GameManager" type="Node" unique_id=1103198955 groups=["GameManager"]]
+script = ExtResource("1_hwd4i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1436429381]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=7271616]
+offset_left = 479.0
+offset_top = 594.0
+offset_right = 699.0
+offset_bottom = 636.0
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer" unique_id=975130694]
+offset_left = 1014.0
+offset_top = 599.0
+offset_right = 1122.0
+offset_bottom = 641.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+
+[node name="LivesLabel" type="Label" parent="CanvasLayer" unique_id=560859878]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "3"
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer" unique_id=1035983749]
+offset_left = 444.0
+offset_top = 246.0
+offset_right = 751.0
+offset_bottom = 397.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer" unique_id=1166054125]
+offset_left = 1004.0
+offset_right = 1105.0
+offset_bottom = 23.0
+text = "High Score: 0"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=367567294]
+stream = ExtResource("2_eaq8r")
+
+[node name="SfxBrick" type="AudioStreamPlayer" parent="." unique_id=560748474]
+stream = ExtResource("3_eaq8r")
+volume_db = 15.0
+
+[node name="SfxPower" type="AudioStreamPlayer" parent="." unique_id=858060113]
+stream = ExtResource("4_eaq8r")
+volume_db = 15.0
+
+[node name="SfxShoot" type="AudioStreamPlayer" parent="." unique_id=1746163889]
+stream = ExtResource("5_eaq8r")
+volume_db = 15.0

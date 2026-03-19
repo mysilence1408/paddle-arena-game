@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b2se2ph16o3ge"]
+
+[ext_resource type="Script" uid="uid://dca3svmt7rfoq" path="res://scripts/paddle.gd" id="1_y7wee"]
+[ext_resource type="Texture2D" uid="uid://o8t7eabneawg" path="res://assets/paddle.png" id="2_mo4dg"]
+[ext_resource type="Texture2D" uid="uid://8kkvg0he117k" path="res://assets/flameleft.png" id="3_pacq5"]
+[ext_resource type="Texture2D" uid="uid://ble0fwx23nuid" path="res://assets/flameright.png" id="4_kvcsl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y7wee"]
+radius = 13.999751
+height = 184.00865
+
+[sub_resource type="Animation" id="Animation_y7wee"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mo4dg"]
+resource_name = "hit_flash"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pacq5"]
+_data = {
+&"RESET": SubResource("Animation_y7wee"),
+&"hit_flash": SubResource("Animation_mo4dg")
+}
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1058368358 groups=["Paddle"]]
+motion_mode = 1
+script = ExtResource("1_y7wee")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2093404229]
+position = Vector2(2, 8)
+scale = Vector2(0.149, 0.156)
+texture = ExtResource("2_mo4dg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=723132861]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_y7wee")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1703595907]
+libraries/ = SubResource("AnimationLibrary_pacq5")
+
+[node name="HornLeft" type="Sprite2D" parent="." unique_id=1235199909]
+visible = false
+position = Vector2(0, -12)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_pacq5")
+
+[node name="HornRight" type="Sprite2D" parent="." unique_id=1614476196]
+visible = false
+position = Vector2(0, -12)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("4_kvcsl")
